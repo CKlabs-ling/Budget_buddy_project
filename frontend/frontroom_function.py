@@ -3,24 +3,33 @@ from tkinter import messagebox
 from backend.libary.backroom_functions import calc_balance, financial_status
 from backend.libary.classes import Budget
 
+user_data = {"name": ""}
+
 def submit(user_entry, window):
-    entername = user_entry.get()
+    entername = user_entry.get().strip()
+
+    # reject empty or placeholder input
+    if entername == "" or entername == "Enter name...":
+        messagebox.showwarning("BudgetBuddy", "Please enter your name.")
+        return
+
+    user_data["name"] = entername  # save BEFORE destroying anything
 
     messagebox.showinfo(
         "Welcome to BudgetBuddy",
         f"Hey {entername}, this is BudgetBuddy! Your Personal Budgeting Assistant."
     )
 
-    # Remove the old screen
-    for widget in window.winfo_children():
-        widget.destroy()
+    window.destroy()
 
 
 def delete(user_entry):
     user_entry.delete(0,END)
 
 def backspace(user_entry):
-    user_entry.delete(len(user_entry.get())-1 ,END)
+    text = user_entry.get()
+    if text:
+        user_entry.delete(len(text) - 1, END)
 
 def on_click(event):
     entry = event.widget
@@ -33,3 +42,9 @@ def on_leave(event):
     if entry.get() == "":
         entry.insert(0, "Enter name...")
         entry.config(fg ="gray")
+
+def Pi_chart():
+    pass
+
+def expense_list():
+    pass

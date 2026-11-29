@@ -64,24 +64,27 @@ backspace_bt.pack(pady=10)
 
 window.mainloop()#place window on screen
 
-if user_entry.get() != "":
+window.mainloop()  # runs until submit() destroys window
 
-    income_window = Tk()
+# Only open window 2 if a name was actually submitted
+if user_data["name"] != "":
+
+    income_window = Tk()   # fine now, because window1 is fully destroyed
     income_window.geometry("820x380")
     income_window.title("CAT's BudgetBuddy - Income")
     income_window.config(bg="#EAF4FF")
 
-    # Welcome heading
+#welcome header
     welcome = Label(
         income_window,
-        text=f"Welcome, {user_entry.get()}!",
+        text=f"Welcome, {user_data['name']}!",
         font=("Arial", 35, "bold"),
         fg="#1F3A5F",
         bg="#EAF4FF"
     )
     welcome.pack(pady=30)
 
-    # Income label
+#asking income
     income_label = Label(
         income_window,
         text="Enter your monthly income:",
@@ -90,7 +93,7 @@ if user_entry.get() != "":
     )
     income_label.pack(pady=20)
 
-    # Income entry
+#asking input
     income_entry = Entry(
         income_window,
         font=("Arial", 25),
