@@ -3,11 +3,20 @@ from frontend.frontroom_function import *
 from backend.libary.backroom_functions import calc_balance, financial_status
 from backend.libary.classes import Budget
 
-window = Tk() #make the window
-window.geometry("1280x720")
+window = Tk() #make the window1
+window.geometry("820x380")
 window.title("CAT's BudgetBuddy")
+window.config(bg="#EAF4FF")
 
-
+# Window1 heading
+title = Label(
+    window,
+    text="Welcome to BudgetBuddy!",
+    font=("Arial", 35, "bold"),
+    fg="#1F3A5F",
+    bg="#EAF4FF"
+)
+title.pack(pady=30)
 
 user_entry = Entry(window,
                    font = ("Arial", 30),
@@ -18,21 +27,77 @@ user_entry = Entry(window,
                    relief="solid",
                    highlightthickness=1,
                    highlightbackground="#2E86C1")
-user_entry.pack(side = LEFT)
+user_entry.insert(0, "Enter name...")
+user_entry.pack(pady=20)
 
-Enter_bt = Button(window,
-                  text = "submit",
-                  command = lambda: submit(user_entry))
-Enter_bt.pack(side = RIGHT)
+user_entry.bind("<FocusIn>", on_click)
+user_entry.bind("<FocusOut>", on_leave)
 
-delete_bt = Button(window,
-                  text = "Delete",
-                  command = lambda : delete(user_entry))
-delete_bt.pack(side = RIGHT)
+# Submit button
+Enter_bt = Button(
+    window,
+    text="Submit",
+    font=("Arial", 16),
+    fg="black",
+    bg="green",
+    command=lambda: submit(user_entry,window)
+)
+Enter_bt.pack(pady=10)
 
-backspace_bt = Button(window,
-                  text = "Backspace",
-                  command = lambda : backspace(user_entry))
-backspace_bt.pack(side = RIGHT)
+# Delete button
+delete_bt = Button(
+    window,
+    text="Delete",
+    font=("Arial", 16),
+    command=lambda: delete(user_entry)
+)
+delete_bt.pack(pady=10)
+
+# Backspace button
+backspace_bt = Button(
+    window,
+    text="Backspace",
+    font=("Arial", 16),
+    command=lambda: backspace(user_entry)
+)
+backspace_bt.pack(pady=10)
 
 window.mainloop()#place window on screen
+
+if user_entry.get() != "":
+
+    income_window = Tk()
+    income_window.geometry("820x380")
+    income_window.title("CAT's BudgetBuddy - Income")
+    income_window.config(bg="#EAF4FF")
+
+    # Welcome heading
+    welcome = Label(
+        income_window,
+        text=f"Welcome, {user_entry.get()}!",
+        font=("Arial", 35, "bold"),
+        fg="#1F3A5F",
+        bg="#EAF4FF"
+    )
+    welcome.pack(pady=30)
+
+    # Income label
+    income_label = Label(
+        income_window,
+        text="Enter your monthly income:",
+        font=("Arial", 20),
+        bg="#EAF4FF"
+    )
+    income_label.pack(pady=20)
+
+    # Income entry
+    income_entry = Entry(
+        income_window,
+        font=("Arial", 25),
+        width=20,
+        bd=3,
+        relief="solid"
+    )
+    income_entry.pack(pady=20)
+
+    income_window.mainloop()
