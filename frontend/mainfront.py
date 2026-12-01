@@ -64,8 +64,6 @@ backspace_bt.pack(pady=10)
 
 window.mainloop()#place window on screen
 
-window.mainloop()  # runs until submit() destroys window
-
 # Only open window 2 if a name was actually submitted
 if user_data["name"] != "":
 
@@ -102,5 +100,15 @@ if user_data["name"] != "":
         relief="solid"
     )
     income_entry.pack(pady=20)
+
+    income_button = Button(
+        income_window,
+        text="Show Pie Chart",
+        font=("Arial", 16),
+        fg="black",
+        bg="#58D68D",
+        command=lambda: submit_income(income_entry, income_window)
+    )
+    income_button.pack(pady=10)
 
     income_window.mainloop()
