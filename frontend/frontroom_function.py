@@ -3,7 +3,9 @@ from tkinter import messagebox
 from backend.libary.backroom_functions import calc_balance, financial_status
 from backend.libary.classes import Budget
 
-user_data = {"name": ""}
+user_data = {"name": "", "monthly income" : ""}
+chart_data = []
+expense_list = {}
 
 def submit(user_entry, window):
     entername = user_entry.get().strip()
@@ -22,6 +24,22 @@ def submit(user_entry, window):
 
     window.destroy()
 
+def income_enter(income_entry):
+    income = float(income_entry.get())
+
+    if income == "":
+        messagebox.showerror("Error", "Please enter your income!")
+    else:
+        try:
+            income = float(income)
+            messagebox.showinfo(
+                "Income Submitted",
+                f"Your monthly income is ${income:.2f}"
+            )
+        except ValueError:
+            messagebox.showerror("Error", "Please enter a valid number!")
+
+    user_data["monthly income"] = income
 
 def delete(user_entry):
     user_entry.delete(0,END)
@@ -43,7 +61,7 @@ def on_leave(event):
         entry.insert(0, "Enter name...")
         entry.config(fg ="gray")
 
-def Pi_chart():
+def Pie_chart():
     pass
 
 def expense_list():

@@ -2,6 +2,7 @@ from tkinter import *
 from frontend.frontroom_function import *
 from backend.libary.backroom_functions import calc_balance, financial_status
 from backend.libary.classes import Budget
+import math
 
 window = Tk() #make the window1
 window.geometry("820x380")
@@ -70,9 +71,12 @@ window.mainloop()  # runs until submit() destroys window
 if user_data["name"] != "":
 
     income_window = Tk()   # fine now, because window1 is fully destroyed
-    income_window.geometry("820x380")
+    income_window.geometry("1000x560")
     income_window.title("CAT's BudgetBuddy - Income")
     income_window.config(bg="#EAF4FF")
+
+    left_frame = Frame(income_window)
+    left_frame.place(x=10, y=5)
 
 #welcome header
     welcome = Label(
@@ -82,16 +86,17 @@ if user_data["name"] != "":
         fg="#1F3A5F",
         bg="#EAF4FF"
     )
-    welcome.pack(pady=30)
+    welcome.grid(row=0, column=0, columnspan=2, sticky="w")
 
 #asking income
     income_label = Label(
         income_window,
         text="Enter your monthly income:",
         font=("Arial", 20),
+        fg = "#1F3A5F",
         bg="#EAF4FF"
     )
-    income_label.pack(pady=20)
+    income_label.grid(row=1, column=0, columnspan=2, sticky="w")
 
 #asking input
     income_entry = Entry(
@@ -101,6 +106,16 @@ if user_data["name"] != "":
         bd=3,
         relief="solid"
     )
-    income_entry.pack(pady=20)
+    income_entry.grid(row=2, column=0, sticky="w", pady=(5, 0))
+
+    income_submit = Button(
+            income_window,
+            text="Submit",
+            font=("Arial", 16),
+            fg="black",
+            bg="green",
+            command=lambda: income_enter(income_entry)
+    )
+    income_submit.grid(row=2, column=1, padx=40, pady=(5, 0))
 
     income_window.mainloop()
