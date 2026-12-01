@@ -1,0 +1,13 @@
+Car
+gas: $30.00
+
+Food
+milk: $10000.00
+
+Entertainment
+chess: $1000.00
+
+Housing
+da bills: $10000000.00
+da evil bills: $10000000.00
+
