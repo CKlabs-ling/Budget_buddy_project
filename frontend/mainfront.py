@@ -1,9 +1,18 @@
+import os
 from tkinter import *
 from tkinter import ttk
 from frontend.frontroom_function import *
 
+# assets/ is in the project root, next to the frontend and backend folders
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+
 window = Tk()
 window.title("CAT's BudgetBuddy")
+
+# App icon (Dock on a Mac, title bar / taskbar on Windows)
+app_icon = PhotoImage(file=os.path.join(ASSETS, "budgetbuddy_icon.png"))
+window.iconphoto(True, app_icon)
 window.geometry("1240x900")
 window.minsize(1060, 780)
 window.config(bg=BG)
@@ -21,11 +30,12 @@ PAD_X = 22
 header = Frame(window, bg=BG)
 header.grid(row=0, column=0, pady=(10, 4))
 
-paw = Canvas(header, width=94, height=82, bg=BG, highlightthickness=0)
-draw_paw(paw)
-paw.grid(row=0, column=0, rowspan=2, padx=(0, 14))
+logo_image = PhotoImage(file=os.path.join(ASSETS, "budgetbuddy_logo_small.png"))
+logo = Label(header, image=logo_image, bg=BG)
+logo.image = logo_image  # keep a reference so Tk doesn't throw the picture away
+logo.grid(row=0, column=0, rowspan=2, padx=(0, 14))
 
-Label(header, text="CAT's BudgetBuddy", font=(FONT, 30, "bold"), fg=DARK, bg=BG).grid(
+Label(header, text="CAT's BudgetBuddy", font=(FONT, 34, "bold"), fg=DARK, bg=BG).grid(
     row=0, column=1, sticky="sw")
 ui["subtitle"] = Label(header, text="", font=(FONT, 17), fg=DARK, bg=BG)
 ui["subtitle"].grid(row=1, column=1, sticky="nw")
