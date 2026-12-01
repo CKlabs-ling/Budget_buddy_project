@@ -4,13 +4,11 @@ import os
 from backend.libary.backroom_functions import calc_balance, financial_status
 from backend.libary.classes import Budget
 
-<<<<<<< HEAD
-user_data = {"name": "", "monthly income" : ""}
+#<<<<<<< HEAD
+user_data = {"name": "", "income": 0.0}
 chart_data = []
 expense_list = {}
-=======
-user_data = {"name": "", "income": 0.0}
->>>>>>> 2714b2ac931a04178d3a9947bfc18f08a1cf27d6
+
 
 def submit(user_entry, window):
     entername = user_entry.get().strip()
@@ -66,10 +64,6 @@ def on_leave(event):
         entry.insert(0, "Enter name...")
         entry.config(fg ="gray")
 
-<<<<<<< HEAD
-def Pie_chart():
-    pass
-=======
 
 
 def submit_income(income_entry, window):
@@ -227,7 +221,6 @@ def Pi_chart(income):
 
     redraw_chart()
     chart_window.after(2000, scheduled_refresh)
->>>>>>> 2714b2ac931a04178d3a9947bfc18f08a1cf27d6
 
 def expense_list():
     pass

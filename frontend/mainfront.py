@@ -116,14 +116,4 @@ if user_data["name"] != "":
     )
     income_submit.grid(row=2, column=1, padx=40, pady=(5, 0))
 
-    income_button = Button(
-        income_window,
-        text="Show Pie Chart",
-        font=("Arial", 16),
-        fg="black",
-        bg="#58D68D",
-        command=lambda: submit_income(income_entry, income_window)
-    )
-    income_button.pack(pady=10)
-
     income_window.mainloop()
